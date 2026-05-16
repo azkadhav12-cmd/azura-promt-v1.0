@@ -1,0 +1,1776 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+
+<title>AZURA V1.0 by AZKA</title>
+
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+
+<style>
+
+/* =========================================================
+AZURA V1.0
+PREMIUM PROMPT STORAGE
+FULL SINGLE FILE
+========================================================= */
+
+*{
+margin:0;
+padding:0;
+box-sizing:border-box;
+}
+
+:root{
+
+--bg:#0b1020;
+--bg2:#121a2f;
+
+--card:#12192d;
+--card2:#172038;
+
+--line:rgba(255,255,255,.06);
+
+--text:#ffffff;
+--muted:#94a3b8;
+
+--blue:#2563eb;
+--blue2:#3b82f6;
+
+--shadow:
+0 20px 50px rgba(0,0,0,.35);
+
+}
+
+html{
+scroll-behavior:smooth;
+}
+
+body{
+
+font-family:'Inter',sans-serif;
+background:var(--bg);
+color:var(--text);
+
+overflow-x:hidden;
+min-height:100vh;
+
+}
+
+/* =========================================================
+BACKGROUND
+========================================================= */
+
+body::before{
+
+content:'';
+position:fixed;
+inset:0;
+
+background:
+radial-gradient(circle at top left,
+rgba(255,255,255,.04),
+transparent 35%),
+
+radial-gradient(circle at bottom right,
+rgba(37,99,235,.07),
+transparent 30%);
+
+pointer-events:none;
+z-index:-2;
+
+}
+
+body::after{
+
+content:'';
+position:fixed;
+inset:0;
+
+background-image:
+linear-gradient(rgba(255,255,255,.02) 1px, transparent 1px),
+linear-gradient(90deg, rgba(255,255,255,.02) 1px, transparent 1px);
+
+background-size:40px 40px;
+
+mask-image:
+linear-gradient(to bottom,
+transparent,
+black 20%,
+black 80%,
+transparent);
+
+pointer-events:none;
+z-index:-1;
+
+}
+
+/* =========================================================
+LOADING
+========================================================= */
+
+.loading-screen{
+
+position:fixed;
+inset:0;
+
+background:#0b1020;
+
+display:flex;
+justify-content:center;
+align-items:center;
+flex-direction:column;
+gap:24px;
+
+z-index:999999;
+
+transition:1s;
+
+}
+
+.loading-logo{
+
+font-size:40px;
+font-weight:900;
+letter-spacing:-2px;
+
+}
+
+.loading-logo span{
+color:var(--blue2);
+}
+
+.loading-bar{
+
+width:260px;
+height:4px;
+
+border-radius:999px;
+background:#1e293b;
+
+overflow:hidden;
+
+}
+
+.loading-progress{
+
+height:100%;
+width:0;
+
+background:var(--blue2);
+
+animation:loading 2s ease forwards;
+
+}
+
+@keyframes loading{
+
+to{
+width:100%;
+}
+
+}
+
+/* =========================================================
+NAVBAR
+========================================================= */
+
+.navbar{
+
+position:fixed;
+
+top:20px;
+left:50%;
+
+transform:translateX(-50%);
+
+width:calc(100% - 40px);
+max-width:1400px;
+
+height:74px;
+
+background:rgba(15,20,35,.7);
+
+backdrop-filter:blur(20px);
+
+border:1px solid var(--line);
+
+border-radius:24px;
+
+display:flex;
+align-items:center;
+justify-content:space-between;
+
+padding:0 20px;
+
+z-index:9999;
+
+animation:navFloat 5s ease-in-out infinite;
+
+}
+
+@keyframes navFloat{
+
+0%{
+transform:translateX(-50%) translateY(0);
+}
+
+50%{
+transform:translateX(-50%) translateY(-2px);
+}
+
+100%{
+transform:translateX(-50%) translateY(0);
+}
+
+}
+
+.logo{
+
+font-size:24px;
+font-weight:900;
+letter-spacing:-1px;
+
+}
+
+.logo span{
+color:var(--blue2);
+}
+
+.nav-right{
+
+display:flex;
+gap:12px;
+
+}
+
+.nav-btn{
+
+height:42px;
+padding:0 18px;
+
+border:none;
+border-radius:14px;
+
+background:#172038;
+color:white;
+
+font-weight:700;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.nav-btn:hover{
+
+background:#1e2b4a;
+transform:translateY(-2px);
+
+}
+
+/* =========================================================
+HERO
+========================================================= */
+
+.hero{
+
+padding-top:190px;
+padding-inline:24px;
+
+text-align:center;
+
+}
+
+.hero-badge{
+
+display:inline-flex;
+align-items:center;
+gap:10px;
+
+padding:12px 18px;
+
+border-radius:999px;
+
+background:#111827;
+
+border:1px solid var(--line);
+
+font-size:13px;
+font-weight:600;
+
+color:#cbd5e1;
+
+margin-bottom:28px;
+
+animation:fadeUp .8s ease;
+
+}
+
+.hero-title{
+
+font-size:clamp(52px,7vw,92px);
+
+font-weight:900;
+
+line-height:1;
+letter-spacing:-4px;
+
+max-width:1100px;
+
+margin:auto;
+
+animation:fadeUp 1s ease;
+
+}
+
+.hero-title span{
+
+background:
+linear-gradient(
+90deg,
+#3b82f6,
+#60a5fa,
+#93c5fd,
+#3b82f6
+);
+
+background-size:300%;
+
+-webkit-background-clip:text;
+-webkit-text-fill-color:transparent;
+
+animation:shimmer 6s linear infinite;
+
+}
+
+@keyframes shimmer{
+
+0%{
+background-position:0%;
+}
+
+100%{
+background-position:300%;
+}
+
+}
+
+.hero-desc{
+
+max-width:760px;
+
+margin:28px auto 0;
+
+font-size:16px;
+line-height:1.9;
+
+color:var(--muted);
+
+animation:fadeUp 1.2s ease;
+
+}
+
+@keyframes fadeUp{
+
+from{
+
+opacity:0;
+transform:translateY(30px);
+
+}
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+/* =========================================================
+CONTAINER
+========================================================= */
+
+.container{
+
+max-width:1400px;
+
+margin:auto;
+
+padding:90px 24px 120px;
+
+}
+
+/* =========================================================
+TOPBAR
+========================================================= */
+
+.topbar{
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+gap:20px;
+flex-wrap:wrap;
+
+margin-bottom:34px;
+
+}
+
+/* SEARCH */
+
+.search-box{
+
+flex:1;
+min-width:280px;
+
+}
+
+.search-input{
+
+width:100%;
+height:58px;
+
+padding:0 22px;
+
+background:#10182d;
+
+border:1px solid var(--line);
+
+border-radius:18px;
+
+font-size:15px;
+color:white;
+
+transition:.25s;
+
+}
+
+.search-input::placeholder{
+color:#64748b;
+}
+
+.search-input:focus{
+
+outline:none;
+
+border-color:#3b82f6;
+
+background:#131d35;
+
+transform:translateY(-2px);
+
+}
+
+/* STATS */
+
+.stats{
+
+display:flex;
+gap:16px;
+flex-wrap:wrap;
+
+}
+
+.stat{
+
+min-width:180px;
+
+padding:20px 24px;
+
+background:#10182d;
+
+border:1px solid var(--line);
+
+border-radius:22px;
+
+transition:.25s;
+
+}
+
+.stat:hover{
+
+transform:translateY(-4px);
+
+background:#141f38;
+
+}
+
+.stat-label{
+
+font-size:12px;
+color:#94a3b8;
+
+margin-bottom:10px;
+
+}
+
+.stat-value{
+
+font-size:32px;
+font-weight:900;
+
+}
+
+/* =========================================================
+GRID
+========================================================= */
+
+.grid{
+
+display:grid;
+
+grid-template-columns:
+repeat(auto-fit,minmax(340px,1fr));
+
+gap:28px;
+
+}
+
+/* =========================================================
+CARD
+========================================================= */
+
+.card{
+
+position:relative;
+
+background:var(--card);
+
+border:1px solid var(--line);
+
+border-radius:30px;
+
+padding:26px;
+
+overflow:hidden;
+
+transition:
+transform .25s ease,
+background .25s ease,
+border .25s ease;
+
+opacity:0;
+transform:translateY(40px);
+
+animation:cardReveal .8s ease forwards;
+
+}
+
+.card:nth-child(1){animation-delay:.1s;}
+.card:nth-child(2){animation-delay:.2s;}
+.card:nth-child(3){animation-delay:.3s;}
+.card:nth-child(4){animation-delay:.4s;}
+.card:nth-child(5){animation-delay:.5s;}
+.card:nth-child(6){animation-delay:.6s;}
+.card:nth-child(7){animation-delay:.7s;}
+.card:nth-child(8){animation-delay:.8s;}
+
+@keyframes cardReveal{
+
+to{
+
+opacity:1;
+transform:translateY(0);
+
+}
+
+}
+
+.card::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:0;
+
+width:100%;
+height:2px;
+
+background:#3b82f6;
+
+opacity:.8;
+
+}
+
+.card::after{
+
+content:'';
+
+position:absolute;
+inset:0;
+
+background:
+linear-gradient(
+145deg,
+rgba(255,255,255,.04),
+transparent 35%
+);
+
+opacity:0;
+
+transition:.4s;
+
+pointer-events:none;
+
+}
+
+.card:hover{
+
+transform:translateY(-8px);
+
+background:var(--card2);
+
+border-color:
+rgba(255,255,255,.12);
+
+box-shadow:var(--shadow);
+
+}
+
+.card:hover::after{
+opacity:1;
+}
+
+.card-category{
+
+display:inline-flex;
+
+padding:9px 14px;
+
+border-radius:999px;
+
+background:
+rgba(37,99,235,.12);
+
+color:#60a5fa;
+
+font-size:12px;
+font-weight:800;
+
+margin-bottom:18px;
+
+}
+
+.card-title{
+
+font-size:25px;
+font-weight:900;
+
+line-height:1.3;
+letter-spacing:-1px;
+
+margin-bottom:16px;
+
+}
+
+.card-desc{
+
+font-size:14px;
+line-height:1.8;
+
+color:#94a3b8;
+
+height:100px;
+
+overflow:hidden;
+
+margin-bottom:24px;
+
+}
+
+.card-footer{
+
+display:flex;
+gap:12px;
+
+}
+
+/* BUTTON */
+
+.btn{
+
+position:relative;
+
+flex:1;
+
+height:46px;
+
+border:none;
+border-radius:14px;
+
+font-weight:700;
+
+cursor:pointer;
+
+overflow:hidden;
+
+transition:.25s;
+
+}
+
+.btn::before{
+
+content:'';
+
+position:absolute;
+
+top:0;
+left:-120%;
+
+width:100%;
+height:100%;
+
+background:
+linear-gradient(
+90deg,
+transparent,
+rgba(255,255,255,.15),
+transparent
+);
+
+transition:.7s;
+
+}
+
+.btn:hover::before{
+left:120%;
+}
+
+.btn-primary{
+
+background:var(--blue);
+color:white;
+
+}
+
+.btn-primary:hover{
+
+background:var(--blue2);
+
+}
+
+.btn-secondary{
+
+background:#1e293b;
+color:white;
+
+}
+
+.btn-secondary:hover{
+
+background:#334155;
+
+}
+
+/* =========================================================
+FAB
+========================================================= */
+
+.fab{
+
+position:fixed;
+
+right:24px;
+bottom:24px;
+
+width:70px;
+height:70px;
+
+border:none;
+border-radius:50%;
+
+background:var(--blue);
+
+color:white;
+
+font-size:34px;
+
+cursor:pointer;
+
+box-shadow:
+0 10px 40px rgba(37,99,235,.25);
+
+transition:.25s;
+
+z-index:9999;
+
+overflow:hidden;
+
+}
+
+.fab::before{
+
+content:'';
+
+position:absolute;
+
+width:150%;
+height:150%;
+
+background:
+radial-gradient(
+circle,
+rgba(255,255,255,.15),
+transparent 60%
+);
+
+top:-25%;
+left:-25%;
+
+opacity:0;
+
+transition:.4s;
+
+}
+
+.fab:hover{
+
+transform:scale(1.08);
+
+background:var(--blue2);
+
+}
+
+.fab:hover::before{
+opacity:1;
+}
+
+/* =========================================================
+MODAL
+========================================================= */
+
+.modal{
+
+position:fixed;
+inset:0;
+
+background:
+rgba(0,0,0,.7);
+
+backdrop-filter:blur(10px);
+
+display:flex;
+justify-content:center;
+align-items:center;
+
+padding:24px;
+
+opacity:0;
+pointer-events:none;
+
+transition:.3s;
+
+z-index:99999;
+
+}
+
+.modal.active{
+
+opacity:1;
+pointer-events:auto;
+
+}
+
+.modal-box{
+
+width:100%;
+max-width:980px;
+
+max-height:90vh;
+
+overflow:hidden;
+
+display:flex;
+flex-direction:column;
+
+background:#10182d;
+
+border:1px solid var(--line);
+
+border-radius:32px;
+
+transform:scale(.92);
+
+transition:.3s;
+
+}
+
+.modal.active .modal-box{
+
+transform:scale(1);
+
+}
+
+.modal-header{
+
+padding:24px 28px;
+
+display:flex;
+justify-content:space-between;
+align-items:center;
+
+border-bottom:1px solid var(--line);
+
+}
+
+.modal-title{
+
+font-size:24px;
+font-weight:900;
+letter-spacing:-1px;
+
+}
+
+.close-btn{
+
+width:44px;
+height:44px;
+
+border:none;
+border-radius:14px;
+
+background:#1e293b;
+
+color:white;
+
+font-size:22px;
+
+cursor:pointer;
+
+transition:.25s;
+
+}
+
+.close-btn:hover{
+
+background:#334155;
+transform:rotate(90deg);
+
+}
+
+.modal-body{
+
+padding:28px;
+
+overflow:auto;
+
+display:flex;
+flex-direction:column;
+gap:18px;
+
+}
+
+.modal-textarea{
+
+width:100%;
+min-height:460px;
+
+resize:none;
+
+background:#0b1220;
+
+border:1px solid rgba(255,255,255,.05);
+
+border-radius:22px;
+
+padding:22px;
+
+color:#e2e8f0;
+
+font-size:14px;
+line-height:1.8;
+
+font-family:inherit;
+
+}
+
+.modal-footer{
+
+padding:24px 28px;
+
+display:flex;
+gap:14px;
+
+border-top:1px solid var(--line);
+
+}
+
+/* =========================================================
+EMPTY
+========================================================= */
+
+.empty{
+
+padding:100px 20px;
+
+text-align:center;
+
+color:#64748b;
+
+}
+
+/* =========================================================
+SCROLLBAR
+========================================================= */
+
+::-webkit-scrollbar{
+width:10px;
+}
+
+::-webkit-scrollbar-track{
+background:#0b1020;
+}
+
+::-webkit-scrollbar-thumb{
+
+background:#1e293b;
+border-radius:20px;
+
+}
+
+::-webkit-scrollbar-thumb:hover{
+background:#334155;
+}
+
+/* =========================================================
+RESPONSIVE
+========================================================= */
+
+@media(max-width:768px){
+
+.hero{
+padding-top:160px;
+}
+
+.hero-title{
+
+letter-spacing:-2px;
+line-height:1.05;
+
+}
+
+.navbar{
+
+height:68px;
+
+}
+
+.logo{
+
+font-size:20px;
+
+}
+
+.card{
+padding:22px;
+}
+
+.card-title{
+font-size:22px;
+}
+
+.modal-textarea{
+min-height:340px;
+}
+
+.card:hover{
+transform:none;
+}
+
+}
+
+</style>
+</head>
+<body>
+
+<!-- =========================================================
+LOADING
+========================================================= -->
+
+<div class="loading-screen" id="loadingScreen">
+
+<div class="loading-logo">
+AZURA <span>V1.0</span>
+</div>
+
+<div class="loading-bar">
+<div class="loading-progress"></div>
+</div>
+
+</div>
+
+<!-- =========================================================
+NAVBAR
+========================================================= -->
+
+<nav class="navbar">
+
+<div class="logo">
+AZURA <span>V1.0</span>
+</div>
+
+<div class="nav-right">
+
+<button class="nav-btn" onclick="exportPrompts()">
+Export
+</button>
+
+<button class="nav-btn" onclick="document.getElementById('importFile').click()">
+Import
+</button>
+
+<input type="file" id="importFile" hidden>
+
+</div>
+
+</nav>
+
+<!-- =========================================================
+HERO
+========================================================= -->
+
+<section class="hero">
+
+<div class="hero-badge">
+PREMIUM PROMPT STORAGE SYSTEM
+</div>
+
+<h1 class="hero-title">
+Store Your <span>Prompts</span><br>
+Like A Senior Developer
+</h1>
+
+<p class="hero-desc">
+Modern dark dashboard dengan desain clean, smooth animation,
+responsive mobile, dan sistem penyimpanan prompt tanpa batas.
+Simple, premium, professional, anti template AI.
+</p>
+
+</section>
+
+<!-- =========================================================
+CONTAINER
+========================================================= -->
+
+<div class="container">
+
+<div class="topbar">
+
+<div class="search-box">
+
+<input
+type="text"
+class="search-input"
+id="searchInput"
+placeholder="Cari prompt..."
+>
+
+</div>
+
+<div class="stats">
+
+<div class="stat">
+
+<div class="stat-label">
+TOTAL PROMPTS
+</div>
+
+<div class="stat-value" id="totalPrompts">
+0
+</div>
+
+</div>
+
+<div class="stat">
+
+<div class="stat-label">
+SYSTEM STATUS
+</div>
+
+<div class="stat-value">
+ONLINE
+</div>
+
+</div>
+
+</div>
+
+</div>
+
+<div class="grid" id="grid"></div>
+
+</div>
+
+<!-- =========================================================
+FLOAT BUTTON
+========================================================= -->
+
+<button class="fab" onclick="openCreateModal()">
++
+</button>
+
+<!-- =========================================================
+MODAL
+========================================================= -->
+
+<div class="modal" id="modal">
+
+<div class="modal-box">
+
+<div class="modal-header">
+
+<div class="modal-title" id="modalTitle">
+Add Prompt
+</div>
+
+<button class="close-btn" onclick="closeModal()">
+×
+</button>
+
+</div>
+
+<div class="modal-body">
+
+<input
+type="text"
+id="promptTitle"
+class="search-input"
+placeholder="Judul Prompt"
+>
+
+<input
+type="text"
+id="promptCategory"
+class="search-input"
+placeholder="Kategori Prompt"
+>
+
+<textarea
+id="promptContent"
+class="modal-textarea"
+placeholder="Masukkan isi prompt..."
+></textarea>
+
+</div>
+
+<div class="modal-footer">
+
+<button
+class="btn btn-secondary"
+onclick="closeModal()"
+>
+Batal
+</button>
+
+<button
+class="btn btn-primary"
+onclick="savePrompt()"
+>
+Simpan Prompt
+</button>
+
+</div>
+
+</div>
+
+</div>
+
+<script>
+
+/* =========================================================
+DATABASE
+========================================================= */
+
+let prompts = JSON.parse(
+
+localStorage.getItem("azura_prompts")
+
+) || [
+
+{
+id:1,
+title:"AZURA SYSTEM",
+category:"SYSTEM",
+content:`Selamat datang di AZURA V1.0 by AZKA`
+}
+
+]
+
+let editingId = null
+
+/* =========================================================
+ELEMENT
+========================================================= */
+
+const grid =
+document.getElementById("grid")
+
+const totalPrompts =
+document.getElementById("totalPrompts")
+
+const searchInput =
+document.getElementById("searchInput")
+
+/* =========================================================
+SAVE STORAGE
+========================================================= */
+
+function updateStorage(){
+
+localStorage.setItem(
+"azura_prompts",
+JSON.stringify(prompts)
+)
+
+}
+
+/* =========================================================
+RENDER
+========================================================= */
+
+function renderPrompts(){
+
+const keyword =
+searchInput.value.toLowerCase()
+
+const filtered = prompts.filter(p =>
+
+p.title.toLowerCase().includes(keyword) ||
+p.category.toLowerCase().includes(keyword) ||
+p.content.toLowerCase().includes(keyword)
+
+)
+
+totalPrompts.innerText =
+filtered.length
+
+if(filtered.length === 0){
+
+grid.innerHTML = `
+<div class="empty">
+Tidak ada prompt ditemukan.
+</div>
+`
+
+return
+
+}
+
+grid.innerHTML = filtered.map(prompt => `
+
+<div class="card">
+
+<div class="card-category">
+${prompt.category}
+</div>
+
+<div class="card-title">
+${prompt.title}
+</div>
+
+<div class="card-desc">
+${prompt.content.substring(0,180)}...
+</div>
+
+<div class="card-footer">
+
+<button
+class="btn btn-primary"
+onclick="viewPrompt('${prompt.id}')"
+>
+View
+</button>
+
+<button
+class="btn btn-secondary"
+onclick="editPrompt('${prompt.id}')"
+>
+Edit
+</button>
+
+<button
+class="btn btn-secondary"
+onclick="deletePrompt('${prompt.id}')"
+>
+Delete
+</button>
+
+</div>
+
+</div>
+
+`).join("")
+
+}
+
+/* =========================================================
+OPEN CREATE
+========================================================= */
+
+function openCreateModal(){
+
+editingId = null
+
+document.getElementById("modal")
+.classList.add("active")
+
+document.getElementById("modalTitle")
+.innerText = "Add Prompt"
+
+document.getElementById("promptTitle")
+.value = ""
+
+document.getElementById("promptCategory")
+.value = ""
+
+document.getElementById("promptContent")
+.value = ""
+
+}
+
+/* =========================================================
+VIEW
+========================================================= */
+
+function viewPrompt(id){
+
+const prompt =
+prompts.find(p => p.id == id)
+
+editingId = id
+
+document.getElementById("modal")
+.classList.add("active")
+
+document.getElementById("modalTitle")
+.innerText = prompt.title
+
+document.getElementById("promptTitle")
+.value = prompt.title
+
+document.getElementById("promptCategory")
+.value = prompt.category
+
+document.getElementById("promptContent")
+.value = prompt.content
+
+}
+
+/* =========================================================
+EDIT
+========================================================= */
+
+function editPrompt(id){
+
+viewPrompt(id)
+
+document.getElementById("modalTitle")
+.innerText = "Edit Prompt"
+
+}
+
+/* =========================================================
+CLOSE
+========================================================= */
+
+function closeModal(){
+
+document.getElementById("modal")
+.classList.remove("active")
+
+}
+
+/* =========================================================
+SAVE
+========================================================= */
+
+function savePrompt(){
+
+const title =
+document.getElementById("promptTitle")
+.value.trim()
+
+const category =
+document.getElementById("promptCategory")
+.value.trim()
+
+const content =
+document.getElementById("promptContent")
+.value.trim()
+
+if(!title || !content){
+
+alert("Isi data terlebih dahulu.")
+return
+
+}
+
+if(editingId){
+
+prompts = prompts.map(p =>
+
+p.id == editingId
+
+? {
+...p,
+title,
+category,
+content
+}
+
+: p
+
+)
+
+}else{
+
+prompts.unshift({
+
+id:Date.now(),
+title,
+category,
+content
+
+})
+
+}
+
+updateStorage()
+renderPrompts()
+closeModal()
+
+}
+
+/* =========================================================
+DELETE
+========================================================= */
+
+function deletePrompt(id){
+
+const confirmDelete =
+confirm("Hapus prompt ini?")
+
+if(!confirmDelete) return
+
+prompts =
+prompts.filter(p => p.id != id)
+
+updateStorage()
+renderPrompts()
+
+}
+
+/* =========================================================
+EXPORT
+========================================================= */
+
+function exportPrompts(){
+
+const data =
+JSON.stringify(prompts,null,2)
+
+const blob =
+new Blob([data],{
+type:"application/json"
+})
+
+const url =
+URL.createObjectURL(blob)
+
+const a =
+document.createElement("a")
+
+a.href = url
+
+a.download =
+"AZURA_PROMPTS.json"
+
+a.click()
+
+URL.revokeObjectURL(url)
+
+}
+
+/* =========================================================
+IMPORT
+========================================================= */
+
+document
+.getElementById("importFile")
+.addEventListener("change",(e)=>{
+
+const file =
+e.target.files[0]
+
+if(!file) return
+
+const reader =
+new FileReader()
+
+reader.onload = function(event){
+
+try{
+
+const imported =
+JSON.parse(event.target.result)
+
+if(Array.isArray(imported)){
+
+prompts = imported
+
+updateStorage()
+renderPrompts()
+
+alert("Import berhasil.")
+
+}else{
+
+alert("Format file salah.")
+
+}
+
+}catch{
+
+alert("File tidak valid.")
+
+}
+
+}
+
+reader.readAsText(file)
+
+})
+
+/* =========================================================
+SEARCH
+========================================================= */
+
+searchInput.addEventListener(
+"input",
+renderPrompts
+)
+
+/* =========================================================
+CLICK OUTSIDE
+========================================================= */
+
+window.addEventListener("click",(e)=>{
+
+const modal =
+document.getElementById("modal")
+
+if(e.target === modal){
+
+closeModal()
+
+}
+
+})
+
+/* =========================================================
+LOADING
+========================================================= */
+
+window.addEventListener("load",()=>{
+
+setTimeout(()=>{
+
+document.getElementById("loadingScreen")
+.style.opacity = "0"
+
+setTimeout(()=>{
+
+document.getElementById("loadingScreen")
+.style.display = "none"
+
+},1000)
+
+},1800)
+
+})
+
+/* =========================================================
+PARALLAX HERO
+========================================================= */
+
+document.addEventListener("mousemove",(e)=>{
+
+const x =
+(e.clientX / window.innerWidth - .5) * 10
+
+const y =
+(e.clientY / window.innerHeight - .5) * 10
+
+document.querySelector(".hero-title")
+.style.transform =
+`translate(${x}px, ${y}px)`
+
+})
+
+/* =========================================================
+NAVBAR SCROLL
+========================================================= */
+
+window.addEventListener("scroll",()=>{
+
+const navbar =
+document.querySelector(".navbar")
+
+if(window.scrollY > 40){
+
+navbar.style.background =
+"rgba(10,14,24,.92)"
+
+navbar.style.borderColor =
+"rgba(255,255,255,.08)"
+
+}else{
+
+navbar.style.background =
+"rgba(15,20,35,.7)"
+
+}
+
+})
+
+/* =========================================================
+BUTTON CLICK EFFECT
+========================================================= */
+
+document.addEventListener("click",(e)=>{
+
+if(e.target.classList.contains("btn")){
+
+e.target.style.transform =
+"scale(.97)"
+
+setTimeout(()=>{
+
+e.target.style.transform = ""
+
+},120)
+
+}
+
+})
+
+/* =========================================================
+INIT
+========================================================= */
+
+renderPrompts()
+
+</script>
+</body>
+</html>
